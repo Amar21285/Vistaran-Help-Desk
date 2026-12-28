@@ -328,42 +328,42 @@ export const VhcsBackCard: React.FC<VhcsCardProps> = ({
 
     return (
         <div className="print-card-box w-[240px] h-[380px] rounded-[16px] overflow-hidden shadow-2xl bg-white relative flex flex-col justify-between border border-slate-200 select-none font-sans">
-            <div className="pt-5 px-4">
+            <div className="pt-3 pb-1 px-4 shrink-0">
                 <VistaranBrandLogo customLogoUrl={customLogoUrl} compact />
             </div>
 
-            <div className="px-4 flex-1 flex flex-col justify-center gap-3 z-10">
+            <div className="px-3.5 py-1 flex-1 flex flex-col justify-between gap-1.5 z-10 min-h-0">
                 {isRibbon ? (
                     <>
                         <div className="rounded-lg overflow-hidden border" style={{ borderColor: navy }}>
-                            <div className="py-1.5 text-center text-white text-[11px] font-black tracking-wide" style={{ backgroundColor: navy }}>
+                            <div className="py-1 text-center text-white text-[10.5px] font-black tracking-wide leading-normal" style={{ backgroundColor: navy }}>
                                 Employee Guidelines
                             </div>
-                            <div className="p-3 space-y-2.5 text-[9.5px] font-semibold text-slate-700 leading-snug">
+                            <div className="p-2.5 space-y-2 text-[9px] font-semibold text-slate-700 leading-snug">
                                 <div className="flex items-start gap-2">
-                                    <span className="w-4 h-4 rounded-full text-white flex items-center justify-center text-[8px] shrink-0 mt-0.5" style={{ backgroundColor: blue }}>
-                                        <i className="fas fa-check" />
+                                    <span className="w-3.5 h-3.5 rounded-full text-white flex items-center justify-center text-[7px] shrink-0 mt-0.5" style={{ backgroundColor: blue }}>
+                                        <i className="fas fa-check leading-none" />
                                     </span>
                                     <span>This ID is non-transferable and valid only for company use.</span>
                                 </div>
                                 <div className="flex items-start gap-2">
-                                    <span className="w-4 h-4 rounded-full text-white flex items-center justify-center text-[8px] shrink-0 mt-0.5" style={{ backgroundColor: blue }}>
-                                        <i className="fas fa-check" />
+                                    <span className="w-3.5 h-3.5 rounded-full text-white flex items-center justify-center text-[7px] shrink-0 mt-0.5" style={{ backgroundColor: blue }}>
+                                        <i className="fas fa-check leading-none" />
                                     </span>
                                     <span>Keep this ID secure at all times.</span>
                                 </div>
                                 <div className="flex items-start gap-2">
-                                    <span className="w-4 h-4 rounded-full text-white flex items-center justify-center text-[8px] shrink-0 mt-0.5" style={{ backgroundColor: blue }}>
-                                        <i className="fas fa-check" />
+                                    <span className="w-3.5 h-3.5 rounded-full text-white flex items-center justify-center text-[7px] shrink-0 mt-0.5" style={{ backgroundColor: blue }}>
+                                        <i className="fas fa-check leading-none" />
                                     </span>
                                     <span>Report loss or damage immediately to HR / Admin.</span>
                                 </div>
                             </div>
                         </div>
                         {showQRCode && (
-                            <div className="flex justify-center pt-1">
+                            <div className="flex justify-center pt-1 pb-1">
                                 <div className="p-1 bg-white rounded-md border border-slate-200 shadow-sm">
-                                    {renderQR(qrData, 62, '#0f172a')}
+                                    {renderQR(qrData, 58, '#0f172a')}
                                 </div>
                             </div>
                         )}
@@ -371,59 +371,59 @@ export const VhcsBackCard: React.FC<VhcsCardProps> = ({
                 ) : (
                     <>
                         {/* Employee Details Box */}
-                        <div className="rounded-lg overflow-hidden border bg-white" style={{ borderColor: navy }}>
-                            <div className="py-1.5 text-center text-white text-[11px] font-black tracking-wide" style={{ backgroundColor: navy }}>
+                        <div className="rounded-lg overflow-hidden border bg-white shrink-0" style={{ borderColor: navy }}>
+                            <div className="py-1 text-center text-white text-[10.5px] font-black tracking-wide leading-normal" style={{ backgroundColor: navy }}>
                                 Employee Details
                             </div>
-                            <div className="p-3 space-y-1.5 text-[9.5px] leading-normal text-slate-800">
+                            <div className="px-2.5 py-2 space-y-1 text-[9px] leading-normal text-slate-800">
                                 <div className="flex">
-                                    <span className="w-[68px] shrink-0 font-bold">Name</span>
+                                    <span className="w-[62px] shrink-0 font-bold">Name</span>
                                     <span className="font-semibold break-words">: {user.name}</span>
                                 </div>
                                 <div className="flex">
-                                    <span className="w-[68px] shrink-0 font-bold">Designation</span>
+                                    <span className="w-[62px] shrink-0 font-bold">Designation</span>
                                     <span className="font-semibold break-words">: {user.designation || user.role}</span>
                                 </div>
                                 <div className="flex">
-                                    <span className="w-[68px] shrink-0 font-bold">Employee ID</span>
+                                    <span className="w-[62px] shrink-0 font-bold">Employee ID</span>
                                     <span className="font-semibold break-all">: {empId}</span>
                                 </div>
                                 <div className="flex">
-                                    <span className="w-[68px] shrink-0 font-bold">Job ID</span>
+                                    <span className="w-[62px] shrink-0 font-bold">Job ID</span>
                                     <span className="font-semibold break-all">: {jobId}</span>
                                 </div>
                                 <div className="flex">
-                                    <span className="w-[68px] shrink-0 font-bold">Department</span>
+                                    <span className="w-[62px] shrink-0 font-bold">Department</span>
                                     <span className="font-semibold break-words">: {user.department || 'Staff'}</span>
                                 </div>
                             </div>
                         </div>
 
                         {/* Guidelines Icons */}
-                        <div className="space-y-2 text-[9px] font-semibold text-slate-700 leading-snug px-1">
+                        <div className="space-y-1.5 text-[8.5px] font-semibold text-slate-700 leading-snug px-0.5">
                             <div className="flex items-start gap-2">
-                                <span className="w-4 h-4 rounded-full text-white flex items-center justify-center text-[7.5px] shrink-0 mt-0.5" style={{ backgroundColor: navy }}>
-                                    <i className="fas fa-shield-alt" />
+                                <span className="w-3.5 h-3.5 rounded-full text-white flex items-center justify-center text-[7px] shrink-0 mt-0.5" style={{ backgroundColor: navy }}>
+                                    <i className="fas fa-shield-alt leading-none" />
                                 </span>
                                 <span>This ID is non-transferable and valid only for company use.</span>
                             </div>
                             <div className="flex items-start gap-2">
-                                <span className="w-4 h-4 rounded-full text-white flex items-center justify-center text-[7.5px] shrink-0 mt-0.5" style={{ backgroundColor: navy }}>
-                                    <i className="fas fa-lock" />
+                                <span className="w-3.5 h-3.5 rounded-full text-white flex items-center justify-center text-[7px] shrink-0 mt-0.5" style={{ backgroundColor: navy }}>
+                                    <i className="fas fa-lock leading-none" />
                                 </span>
                                 <span>Keep this ID secure at all times.</span>
                             </div>
                             <div className="flex items-start gap-2">
-                                <span className="w-4 h-4 rounded-full text-white flex items-center justify-center text-[7.5px] shrink-0 mt-0.5" style={{ backgroundColor: navy }}>
-                                    <i className="fas fa-info" />
+                                <span className="w-3.5 h-3.5 rounded-full text-white flex items-center justify-center text-[7px] shrink-0 mt-0.5" style={{ backgroundColor: navy }}>
+                                    <i className="fas fa-info leading-none" />
                                 </span>
                                 <span>Report loss or damage immediately to HR / Admin.</span>
                             </div>
                         </div>
 
                         {showBarcode && (
-                            <div className="flex justify-center pt-1">
-                                {renderBarcode(empId, '#0f172a', 1.3, 22)}
+                            <div className="flex justify-center py-0.5 shrink-0">
+                                {renderBarcode(empId, '#0f172a', 1.25, 18)}
                             </div>
                         )}
                     </>
@@ -431,12 +431,12 @@ export const VhcsBackCard: React.FC<VhcsCardProps> = ({
             </div>
 
             {/* Bottom Wave Footer */}
-            <div className="relative h-[50px] w-full flex items-end justify-center pb-2">
-                <svg className="absolute bottom-0 left-0 w-full h-[50px] pointer-events-none" viewBox="0 0 240 50" preserveAspectRatio="none">
-                    <path d="M0,26 C80,48 160,6 240,18 L240,50 L0,50 Z" fill={navy} />
-                    <path d="M0,20 C80,40 160,0 240,12 L240,19 C160,8 80,48 0,26 Z" fill="#00AEEF" />
+            <div className="relative h-[40px] w-full shrink-0 flex items-end justify-center pb-1.5">
+                <svg className="absolute bottom-0 left-0 w-full h-[40px] pointer-events-none" viewBox="0 0 240 40" preserveAspectRatio="none">
+                    <path d="M0,20 C80,38 160,6 240,14 L240,40 L0,40 Z" fill={navy} />
+                    <path d="M0,15 C80,32 160,2 240,10 L240,15 C160,7 80,38 0,20 Z" fill="#00AEEF" />
                 </svg>
-                <span className="relative z-10 text-white text-[9px] leading-normal font-bold text-center px-3">
+                <span className="relative z-10 text-white text-[8.5px] leading-normal font-bold text-center px-3">
                     {companyName}
                 </span>
             </div>
