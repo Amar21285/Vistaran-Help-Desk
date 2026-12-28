@@ -66,13 +66,34 @@ export const VhcsFrontCard: React.FC<VhcsCardProps> = ({
     renderQR,
     renderBarcode,
 }) => {
-    const avatarUrl = user.photo || `https://ui-avatars.com/api/?name=${encodeURIComponent(user.name)}&background=0B3B75&color=fff&size=256`;
+    const hasPhoto = Boolean(user.photo);
+    const initials = (user.name || 'U')
+        .split(/\s+/)
+        .filter(Boolean)
+        .slice(0, 2)
+        .map(w => w[0].toUpperCase())
+        .join('');
     const jobId = `JOB-${(user.id || '001').replace(/\D/g, '').slice(-3).padStart(3, '0') || '101'}`;
     const qrData = `ID:${empId}|NAME:${user.name}|DEPT:${user.department}|ROLE:${user.role}`;
 
     const navy = darkColor || '#0B2D5C';
     const blue = primaryColor || '#0077C8';
     const green = variant === 'vhcs-health' ? '#4CAF50' : '#00AEEF';
+
+    const renderAvatar = (roundedClass: string, borderCol: string, sizeClass = 'w-[96px] h-[96px]') => (
+        <div
+            className={`${sizeClass} ${roundedClass} overflow-hidden border-[3px] shadow-md flex items-center justify-center`}
+            style={{ borderColor: borderCol, backgroundColor: hasPhoto ? '#f1f5f9' : navy }}
+        >
+            {hasPhoto ? (
+                <img src={user.photo} alt={user.name} crossOrigin="anonymous" className="w-full h-full object-cover" />
+            ) : (
+                <span className="text-white font-black text-3xl tracking-wider select-none leading-none">
+                    {initials}
+                </span>
+            )}
+        </div>
+    );
 
     // Variant 2: Left Vertical Navy Ribbon
     if (variant === 'vhcs-ribbon') {
@@ -95,32 +116,30 @@ export const VhcsFrontCard: React.FC<VhcsCardProps> = ({
                         <VistaranBrandLogo customLogoUrl={customLogoUrl} compact />
                     </div>
                     <div className="flex flex-col items-center">
-                        <div className="w-[92px] h-[102px] rounded-md overflow-hidden border-[2.5px] shadow-md bg-slate-100" style={{ borderColor: navy }}>
-                            <img src={avatarUrl} alt={user.name} className="w-full h-full object-cover" />
-                        </div>
+                        {renderAvatar('rounded-md', navy, 'w-[92px] h-[102px]')}
                         <div
-                            className="mt-3 px-4 py-1.5 rounded-md text-white font-black text-[13px] text-center shadow-sm w-[178px] truncate"
+                            className="mt-3 px-4 py-1.5 rounded-md text-white font-black text-[12px] leading-normal text-center shadow-sm w-[178px] break-words"
                             style={{ backgroundColor: navy }}
                         >
                             {user.name}
                         </div>
-                        <p className="text-[10px] font-bold text-slate-800 mt-1 text-center leading-tight">
+                        <p className="text-[10px] font-bold text-slate-800 mt-1 text-center leading-normal">
                             {user.designation || user.role}
                         </p>
                     </div>
 
-                    <div className="w-full text-[9.5px] space-y-1 px-1 text-slate-700">
+                    <div className="w-full text-[9.5px] leading-normal space-y-1 px-1 text-slate-700">
                         <div className="flex">
-                            <span className="w-[68px] font-bold text-slate-900">Employee ID</span>
-                            <span className="font-semibold truncate">: {empId}</span>
+                            <span className="w-[68px] shrink-0 font-bold text-slate-900">Employee ID</span>
+                            <span className="font-semibold break-all">: {empId}</span>
                         </div>
                         <div className="flex">
-                            <span className="w-[68px] font-bold text-slate-900">Job ID</span>
-                            <span className="font-semibold truncate">: {jobId}</span>
+                            <span className="w-[68px] shrink-0 font-bold text-slate-900">Job ID</span>
+                            <span className="font-semibold break-all">: {jobId}</span>
                         </div>
                         <div className="flex">
-                            <span className="w-[68px] font-bold text-slate-900">Department</span>
-                            <span className="font-semibold truncate">: {user.department || 'Staff'}</span>
+                            <span className="w-[68px] shrink-0 font-bold text-slate-900">Department</span>
+                            <span className="font-semibold break-words">: {user.department || 'Staff'}</span>
                         </div>
                     </div>
 
@@ -155,30 +174,28 @@ export const VhcsFrontCard: React.FC<VhcsCardProps> = ({
 
                 {/* Overlapping Photo */}
                 <div className="flex flex-col items-center -mt-12 z-10 px-4">
-                    <div className="w-[96px] h-[104px] rounded-lg overflow-hidden border-[3px] border-white shadow-lg bg-slate-100">
-                        <img src={avatarUrl} alt={user.name} className="w-full h-full object-cover" />
-                    </div>
+                    {renderAvatar('rounded-lg', '#ffffff', 'w-[96px] h-[104px]')}
                 </div>
 
                 {/* Full-width Navy Name Strip */}
                 <div className="w-full py-2 px-3 text-center text-white mt-2 shadow-sm" style={{ backgroundColor: navy }}>
-                    <p className="text-[14px] font-black leading-tight truncate">{user.name}</p>
-                    <p className="text-[9.5px] font-semibold text-sky-200 truncate">{user.designation || user.role}</p>
+                    <p className="text-[13px] font-black leading-normal break-words">{user.name}</p>
+                    <p className="text-[9.5px] font-semibold leading-normal text-sky-200">{user.designation || user.role}</p>
                 </div>
 
                 {/* Details */}
-                <div className="px-5 text-[10px] space-y-1 text-slate-700">
+                <div className="px-5 text-[10px] leading-normal space-y-1 text-slate-700">
                     <div className="flex">
-                        <span className="w-[74px] font-bold text-slate-900">Employee ID</span>
-                        <span className="font-semibold truncate">: {empId}</span>
+                        <span className="w-[74px] shrink-0 font-bold text-slate-900">Employee ID</span>
+                        <span className="font-semibold break-all">: {empId}</span>
                     </div>
                     <div className="flex">
-                        <span className="w-[74px] font-bold text-slate-900">Job ID</span>
-                        <span className="font-semibold truncate">: {jobId}</span>
+                        <span className="w-[74px] shrink-0 font-bold text-slate-900">Job ID</span>
+                        <span className="font-semibold break-all">: {jobId}</span>
                     </div>
                     <div className="flex">
-                        <span className="w-[74px] font-bold text-slate-900">Department</span>
-                        <span className="font-semibold truncate">: {user.department || 'Staff'}</span>
+                        <span className="w-[74px] shrink-0 font-bold text-slate-900">Department</span>
+                        <span className="font-semibold break-words">: {user.department || 'Staff'}</span>
                     </div>
                 </div>
 
@@ -225,52 +242,47 @@ export const VhcsFrontCard: React.FC<VhcsCardProps> = ({
 
             {/* Photo */}
             <div className="relative z-10 flex flex-col items-center mt-1">
-                <div
-                    className={`w-[96px] h-[96px] ${isHealth ? 'rounded-md' : 'rounded-full'} overflow-hidden border-[3px] shadow-md bg-slate-100`}
-                    style={{ borderColor: isHealth ? navy : blue }}
-                >
-                    <img src={avatarUrl} alt={user.name} className="w-full h-full object-cover" />
-                </div>
+                {renderAvatar(isHealth ? 'rounded-md' : 'rounded-full', isHealth ? navy : blue, 'w-[96px] h-[96px]')}
 
                 {/* Pill Name Banner */}
                 <div
-                    className="mt-2.5 px-4 py-1.5 rounded-full text-white text-center shadow-md w-[202px]"
+                    className="mt-2.5 px-4 py-2 rounded-full text-white text-center shadow-md w-[204px]"
                     style={{ backgroundColor: navy }}
                 >
-                    <p className="text-[13px] font-black leading-tight truncate">{user.name}</p>
+                    <p className="text-[12px] font-black leading-normal break-words">{user.name}</p>
                     {!isHealth && (
-                        <p className="text-[8.5px] font-semibold text-sky-200 truncate">{user.designation || user.role}</p>
+                        <p className="text-[8.5px] font-semibold leading-normal text-sky-200">{user.designation || user.role}</p>
                     )}
                 </div>
                 {isHealth && (
-                    <p className="text-[10px] font-bold text-slate-800 mt-1 text-center truncate w-[200px]">
+                    <p className="text-[10px] font-bold leading-normal text-slate-800 mt-1 text-center w-[200px]">
                         {user.designation || user.role}
                     </p>
                 )}
             </div>
 
             {/* Icon Info Rows */}
-            <div className="relative z-10 px-4 text-[9.5px] space-y-1 text-slate-800">
+            <div className="relative z-10 px-4 text-[9.5px] leading-normal space-y-1.5 text-slate-800">
                 <div className="flex items-center gap-1.5">
                     <span className="w-4 h-4 rounded-full text-white flex items-center justify-center text-[7px] shrink-0" style={{ backgroundColor: navy }}>
                         <i className="fas fa-user" />
                     </span>
-                    <span className="w-[62px] font-bold">Employee ID</span>
-                    <span className="font-semibold truncate">: {empId}</span>
+                    <span className="w-[62px] shrink-0 font-bold">Employee ID</span>
+                    <span className="font-semibold break-all">: {empId}</span>
                 </div>
                 <div className="flex items-center gap-1.5">
                     <span className="w-4 h-4 rounded-full text-white flex items-center justify-center text-[7px] shrink-0" style={{ backgroundColor: navy }}>
                         <i className="fas fa-briefcase" />
                     </span>
-                    <span className="w-[62px] font-bold">Job ID</span>
-                    <span className="font-semibold truncate">: {jobId}</span>
+                    <span className="w-[62px] shrink-0 font-bold">Job ID</span>
+                    <span className="font-semibold break-all">: {jobId}</span>
                 </div>
                 <div className="flex items-center gap-1.5">
                     <span className="w-4 h-4 rounded-full text-white flex items-center justify-center text-[7px] shrink-0" style={{ backgroundColor: navy }}>
                         <i className="fas fa-building" />
                     </span>
-                    <span className="w-[62px] font-bold">Department</span>
-                    <span className="font-semibold truncate">: {user.department || 'Staff'}</span>
+                    <span className="w-[62px] shrink-0 font-bold">Department</span>
+                    <span className="font-semibold break-words">: {user.department || 'Staff'}</span>
                 </div>
             </div>
 
@@ -363,26 +375,26 @@ export const VhcsBackCard: React.FC<VhcsCardProps> = ({
                             <div className="py-1.5 text-center text-white text-[11px] font-black tracking-wide" style={{ backgroundColor: navy }}>
                                 Employee Details
                             </div>
-                            <div className="p-3 space-y-1.5 text-[9.5px] text-slate-800">
+                            <div className="p-3 space-y-1.5 text-[9.5px] leading-normal text-slate-800">
                                 <div className="flex">
-                                    <span className="w-[68px] font-bold">Name</span>
-                                    <span className="font-semibold truncate">: {user.name}</span>
+                                    <span className="w-[68px] shrink-0 font-bold">Name</span>
+                                    <span className="font-semibold break-words">: {user.name}</span>
                                 </div>
                                 <div className="flex">
-                                    <span className="w-[68px] font-bold">Designation</span>
-                                    <span className="font-semibold truncate">: {user.designation || user.role}</span>
+                                    <span className="w-[68px] shrink-0 font-bold">Designation</span>
+                                    <span className="font-semibold break-words">: {user.designation || user.role}</span>
                                 </div>
                                 <div className="flex">
-                                    <span className="w-[68px] font-bold">Employee ID</span>
-                                    <span className="font-semibold truncate">: {empId}</span>
+                                    <span className="w-[68px] shrink-0 font-bold">Employee ID</span>
+                                    <span className="font-semibold break-all">: {empId}</span>
                                 </div>
                                 <div className="flex">
-                                    <span className="w-[68px] font-bold">Job ID</span>
-                                    <span className="font-semibold truncate">: {jobId}</span>
+                                    <span className="w-[68px] shrink-0 font-bold">Job ID</span>
+                                    <span className="font-semibold break-all">: {jobId}</span>
                                 </div>
                                 <div className="flex">
-                                    <span className="w-[68px] font-bold">Department</span>
-                                    <span className="font-semibold truncate">: {user.department || 'Staff'}</span>
+                                    <span className="w-[68px] shrink-0 font-bold">Department</span>
+                                    <span className="font-semibold break-words">: {user.department || 'Staff'}</span>
                                 </div>
                             </div>
                         </div>
@@ -424,7 +436,7 @@ export const VhcsBackCard: React.FC<VhcsCardProps> = ({
                     <path d="M0,26 C80,48 160,6 240,18 L240,50 L0,50 Z" fill={navy} />
                     <path d="M0,20 C80,40 160,0 240,12 L240,19 C160,8 80,48 0,26 Z" fill="#00AEEF" />
                 </svg>
-                <span className="relative z-10 text-white text-[9px] font-bold truncate px-3">
+                <span className="relative z-10 text-white text-[9px] leading-normal font-bold text-center px-3">
                     {companyName}
                 </span>
             </div>
