@@ -77,7 +77,7 @@ export const VhcsFrontCard: React.FC<VhcsCardProps> = ({
     // Variant 2: Left Vertical Navy Ribbon
     if (variant === 'vhcs-ribbon') {
         return (
-            <div className="w-[240px] h-[380px] rounded-[16px] overflow-hidden shadow-2xl bg-white relative flex border border-slate-200 select-none font-sans">
+            <div className="print-card-box w-[240px] h-[380px] rounded-[16px] overflow-hidden shadow-2xl bg-white relative flex border border-slate-200 select-none font-sans">
                 {/* Left vertical ribbon */}
                 <div
                     className="w-7 h-full flex items-center justify-center shrink-0 relative"
@@ -144,7 +144,7 @@ export const VhcsFrontCard: React.FC<VhcsCardProps> = ({
     // Variant 3: Executive Deep Navy Header
     if (variant === 'vhcs-classic') {
         return (
-            <div className="w-[240px] h-[380px] rounded-[16px] overflow-hidden shadow-2xl bg-white relative flex flex-col justify-between border border-slate-200 select-none font-sans">
+            <div className="print-card-box w-[240px] h-[380px] rounded-[16px] overflow-hidden shadow-2xl bg-white relative flex flex-col justify-between border border-slate-200 select-none font-sans">
                 {/* Deep Navy Angled Header */}
                 <div className="relative h-[108px] w-full flex flex-col items-center pt-4" style={{ backgroundColor: navy }}>
                     <VistaranBrandLogo customLogoUrl={customLogoUrl} darkText={false} compact />
@@ -201,7 +201,7 @@ export const VhcsFrontCard: React.FC<VhcsCardProps> = ({
     // Variant 1 (`vhcs-wave`) & Variant 4 (`vhcs-health`)
     const isHealth = variant === 'vhcs-health';
     return (
-        <div className="w-[240px] h-[380px] rounded-[16px] overflow-hidden shadow-2xl bg-white relative flex flex-col justify-between border border-slate-200 select-none font-sans">
+        <div className="print-card-box w-[240px] h-[380px] rounded-[16px] overflow-hidden shadow-2xl bg-white relative flex flex-col justify-between border border-slate-200 select-none font-sans">
             {/* Decorative Top Wave */}
             <svg className="absolute top-0 left-0 w-full h-24 pointer-events-none" viewBox="0 0 240 96" preserveAspectRatio="none">
                 {isHealth ? (
@@ -315,7 +315,7 @@ export const VhcsBackCard: React.FC<VhcsCardProps> = ({
     const isRibbon = variant === 'vhcs-ribbon';
 
     return (
-        <div className="w-[240px] h-[380px] rounded-[16px] overflow-hidden shadow-2xl bg-white relative flex flex-col justify-between border border-slate-200 select-none font-sans">
+        <div className="print-card-box w-[240px] h-[380px] rounded-[16px] overflow-hidden shadow-2xl bg-white relative flex flex-col justify-between border border-slate-200 select-none font-sans">
             <div className="pt-5 px-4">
                 <VistaranBrandLogo customLogoUrl={customLogoUrl} compact />
             </div>
@@ -391,7 +391,7 @@ export const VhcsBackCard: React.FC<VhcsCardProps> = ({
                         <div className="space-y-2 text-[9px] font-semibold text-slate-700 leading-snug px-1">
                             <div className="flex items-start gap-2">
                                 <span className="w-4 h-4 rounded-full text-white flex items-center justify-center text-[7.5px] shrink-0 mt-0.5" style={{ backgroundColor: navy }}>
-                                    <i className="fas fa-shield-halved" />
+                                    <i className="fas fa-shield-alt" />
                                 </span>
                                 <span>This ID is non-transferable and valid only for company use.</span>
                             </div>

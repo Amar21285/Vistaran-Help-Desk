@@ -393,6 +393,10 @@ export const ICardStudioModal: React.FC<ICardStudioModalProps> = ({ users, onClo
                 }
 
                 const cardNodes = printEl.querySelectorAll('.print-card-box');
+                if (cardNodes.length === 0) {
+                    alert('No printable iCards found for the selected layout.');
+                    return;
+                }
                 
                 let originalClassName = '';
                 let originalTransform = '';
@@ -408,8 +412,9 @@ export const ICardStudioModal: React.FC<ICardStudioModalProps> = ({ users, onClo
                     setPdfProgress(i + 1);
 
                     const canvas = await html2canvas(node, {
-                        scale: 4,
+                        scale: isBatchMode ? 2 : 3,
                         useCORS: true,
+                        allowTaint: true,
                         logging: false,
                         backgroundColor: '#ffffff'
                     } as any);
@@ -516,31 +521,51 @@ export const ICardStudioModal: React.FC<ICardStudioModalProps> = ({ users, onClo
                     <style>
                         @page { 
                             size: ${isBatchMode ? 'A4 portrait' : `${cardW} ${cardH}`}; 
-                            margin: ${isBatchMode ? '10mm' : '0mm'} !important; 
+                            margin: ${isBatchMode ? '8mm' : '0mm'} !important; 
                         }
                         * { 
                             box-sizing: border-box !important; 
                             -webkit-print-color-adjust: exact !important; 
                             print-color-adjust: exact !important;
                         }
-                        body { 
+                        html, body { 
                             margin: 0 !important; 
-                            padding: ${isBatchMode ? '5mm' : '0mm'} !important; 
+                            padding: 0 !important; 
                             background: white !important; 
                             font-family: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
                         }
+                        #print-mount {
+                            width: 100% !important;
+                            display: flex !important;
+                            flex-wrap: wrap !important;
+                            justify-content: center !important;
+                            align-content: flex-start !important;
+                            gap: ${isBatchMode ? '5mm' : '0mm'} !important;
+                        }
+                        #print-mount > *,
+                        .batch-grid > * {
+                            break-inside: avoid !important;
+                            page-break-inside: avoid !important;
+                        }
+                        .batch-grid {
+                            display: flex !important;
+                            flex-wrap: wrap !important;
+                            justify-content: center !important;
+                            gap: 5mm !important;
+                            width: 100% !important;
+                        }
                         .print-card-box {
-                            width: ${cardW} !important;
-                            height: ${cardH} !important;
+                            width: ${isLandscape ? '324px' : '240px'} !important;
+                            height: ${isLandscape ? '204px' : '380px'} !important;
+                            zoom: ${isLandscape ? '0.99' : '0.85'};
                             page-break-inside: avoid !important;
                             break-inside: avoid !important;
                             overflow: hidden !important;
-                        }
-                        .batch-grid {
-                            display: grid !important;
-                            grid-template-columns: repeat(2, 1fr) !important;
-                            gap: 6mm !important;
-                            justify-items: center !important;
+                            box-shadow: none !important;
+                            display: flex !important;
+                            flex-direction: column;
+                            flex-shrink: 0 !important;
+                            margin: 0 !important;
                         }
                     </style>
                 </head>
