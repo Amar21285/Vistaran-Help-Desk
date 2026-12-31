@@ -370,15 +370,31 @@ function loadDataFromFile() {
   }
 }
 
-// Save data to file
+// Debounced async master backup consolidation (avoids blocking the event loop on every punch)
+let masterConsolidateTimer = null;
+function scheduleConsolidateToMaster() {
+  if (masterConsolidateTimer) clearTimeout(masterConsolidateTimer);
+  masterConsolidateTimer = setTimeout(() => {
+    masterConsolidateTimer = null;
+    consolidateToMaster();
+  }, 10000);
+}
+
+// Save data to file asynchronously with compact JSON for speed
 function saveDataToFile(collection, data) {
   try {
     const filePath = dataFiles[collection];
-    fs.writeFileSync(filePath, JSON.stringify(data, null, 2));
-    console.log(`[Sync] Updated ${collection} on disk: ${data.length} records`);
+    const serialized = JSON.stringify(data);
+    fs.promises.writeFile(filePath, serialized)
+      .then(() => {
+        console.log(`[Sync] Updated ${collection} on disk: ${Array.isArray(data) ? data.length : 'object'} records`);
+      })
+      .catch((err) => {
+        console.error(`Error saving ${collection} data:`, err);
+      });
 
-    // Also update the master backup file in real-time
-    consolidateToMaster();
+    // Debounce master backup rebuild so rapid punches/updates stay fast
+    scheduleConsolidateToMaster();
   } catch (err) {
     console.error(`Error saving ${collection} data:`, err);
   }

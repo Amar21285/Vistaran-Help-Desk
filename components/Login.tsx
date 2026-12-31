@@ -112,7 +112,7 @@ const Login: React.FC = () => {
 
           <div className="relative z-10 mt-2">
             <p className="text-[8px] md:text-[9px] font-bold text-blue-300/60 uppercase tracking-widest">
-                © 2024 Vistaran Health Care <br/> 
+                © {new Date().getFullYear()} Vistaran Health Care <br/> 
                 <span className="opacity-40">Unified Service Architecture</span>
             </p>
           </div>

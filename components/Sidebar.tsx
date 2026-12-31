@@ -181,7 +181,7 @@ const Sidebar: React.FC<SidebarProps> = ({ currentView, setCurrentView, isOpen, 
             <div className="mt-auto p-4 bg-slate-100 dark:bg-slate-900/50 rounded-3xl border border-white/10 text-center">
                 <p className="text-[10px] font-black text-slate-400 uppercase tracking-widest">Engineered by</p>
                 <p className="text-[11px] font-black text-primary uppercase mt-1">Amarjeet Yadav</p>
-                <p className="text-[9px] text-slate-500 mt-2 font-bold italic">&copy; 2024 Vistaran Inc.</p>
+                <p className="text-[9px] text-slate-500 mt-2 font-bold italic">&copy; {new Date().getFullYear()} Vistaran Inc.</p>
             </div>
         </aside>
     );

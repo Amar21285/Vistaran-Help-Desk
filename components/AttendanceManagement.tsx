@@ -53,12 +53,17 @@ const CameraCapture: React.FC<{ onCapture: (dataUrl: string) => void; onCancel: 
         if (videoRef.current && canvasRef.current) {
             const video = videoRef.current;
             const canvas = canvasRef.current;
-            canvas.width = video.videoWidth;
-            canvas.height = video.videoHeight;
+            // Compress selfie to max 360px width & 0.6 JPEG quality for fast punches & tiny storage
+            const maxDim = 360;
+            const vw = video.videoWidth || 640;
+            const vh = video.videoHeight || 480;
+            const scale = Math.min(1, maxDim / Math.max(vw, vh));
+            canvas.width = Math.round(vw * scale);
+            canvas.height = Math.round(vh * scale);
             const ctx = canvas.getContext('2d');
             if (ctx) {
                 ctx.drawImage(video, 0, 0, canvas.width, canvas.height);
-                onCapture(canvas.toDataURL('image/jpeg', 0.8));
+                onCapture(canvas.toDataURL('image/jpeg', 0.6));
             }
         }
     };
@@ -166,6 +171,16 @@ const AttendanceManagement: React.FC<AttendanceManagementProps> = ({ users = [],
     const isOutMode = !!(todayRecord && !todayRecord.checkOut);
     const isDayComplete = !!(todayRecord && todayRecord.checkOut);
 
+    const fetchWithTimeout = async (url: string, ms = 5000) => {
+        const controller = new AbortController();
+        const timer = setTimeout(() => controller.abort(), ms);
+        try {
+            return await fetch(url, { signal: controller.signal });
+        } finally {
+            clearTimeout(timer);
+        }
+    };
+
     const fetchLocation = () => {
         setLocationStatus('fetching');
         if (!navigator.geolocation) {
@@ -177,27 +192,63 @@ const AttendanceManagement: React.FC<AttendanceManagementProps> = ({ users = [],
             async (pos) => {
                 const lat = pos.coords.latitude;
                 const lng = pos.coords.longitude;
+                const coordLabel = `${lat.toFixed(5)}, ${lng.toFixed(5)}`;
                 setCapturedLocation({ lat, lng });
+                setCapturedLocationName(`GPS: ${coordLabel}`);
                 
                 try {
-                    const response = await fetch(`https://nominatim.openstreetmap.org/reverse?format=json&lat=${lat}&lon=${lng}&zoom=18&addressdetails=1`);
+                    const response = await fetchWithTimeout(
+                        `https://nominatim.openstreetmap.org/reverse?format=jsonv2&lat=${lat}&lon=${lng}&zoom=18&addressdetails=1&accept-language=en`,
+                        5000
+                    );
                     const data = await response.json();
-                    if (data && data.display_name) {
-                        setCapturedLocationName(data.display_name);
+                    if (data && data.address) {
+                        const a = data.address;
+                        const parts = [
+                            a.amenity || a.building || a.shop || a.office,
+                            a.house_number,
+                            a.road || a.pedestrian || a.residential,
+                            a.neighbourhood || a.quarter || a.hamlet,
+                            a.suburb || a.city_district,
+                            a.city || a.town || a.village || a.county,
+                            a.state,
+                            a.postcode,
+                        ].filter(Boolean);
+                        const uniqueParts = Array.from(new Set(parts));
+                        const fullAddr = uniqueParts.length >= 3 ? uniqueParts.join(', ') : (data.display_name || coordLabel);
+                        setCapturedLocationName(`${fullAddr} (${coordLabel})`);
+                    } else if (data && data.display_name) {
+                        setCapturedLocationName(`${data.display_name} (${coordLabel})`);
                     } else {
-                        throw new Error("No display_name in Nominatim response");
+                        throw new Error("No address in Nominatim response");
                     }
                 } catch (e) {
                     console.error("Nominatim failed, trying BigDataCloud fallback", e);
                     try {
-                        const bdcResponse = await fetch(`https://api.bigdatacloud.net/data/reverse-geocode-client?latitude=${lat}&longitude=${lng}&localityLanguage=en`);
+                        const bdcResponse = await fetchWithTimeout(
+                            `https://api.bigdatacloud.net/data/reverse-geocode-client?latitude=${lat}&longitude=${lng}&localityLanguage=en`,
+                            4500
+                        );
                         const bdcData = await bdcResponse.json();
-                        if (bdcData && (bdcData.locality || bdcData.city)) {
-                            const locName = [bdcData.locality, bdcData.city, bdcData.principalSubdivision].filter(Boolean).join(', ');
-                            setCapturedLocationName(locName);
+                        if (bdcData) {
+                            const extraInfo = Array.isArray(bdcData.localityInfo?.informative)
+                                ? bdcData.localityInfo.informative
+                                      .filter((x: any) => x?.name && x.order >= 6 && x.order <= 12)
+                                      .map((x: any) => x.name)
+                                : [];
+                            const locParts = [
+                                ...extraInfo.slice(0, 2),
+                                bdcData.locality,
+                                bdcData.city,
+                                bdcData.principalSubdivision,
+                                bdcData.postcode,
+                            ].filter(Boolean);
+                            const uniqueLoc = Array.from(new Set(locParts)).join(', ');
+                            setCapturedLocationName(uniqueLoc ? `${uniqueLoc} (${coordLabel})` : `GPS: ${coordLabel}`);
                         }
                     } catch (err) {
                         console.error("All geocoding failed", err);
+                        setCapturedLocationName(`GPS: ${coordLabel}`);
                     }
                 }
                 
@@ -207,8 +258,28 @@ const AttendanceManagement: React.FC<AttendanceManagementProps> = ({ users = [],
                 console.error("GPS System Failure:", err);
                 setLocationStatus('failed');
             },
-            { enableHighAccuracy: true, timeout: 15000 }
+            { enableHighAccuracy: true, timeout: 12000, maximumAge: 0 }
         );
+    };
+
+    const handleCleanupOldPhotos = () => {
+        if (!isAdmin) return;
+        const cutoff = new Date();
+        cutoff.setDate(cutoff.getDate() - 60);
+        const cutoffStr = cutoff.toISOString().split('T')[0];
+        const targetCount = attendance.filter(r => r.date < cutoffStr && (r.photo || r.checkOutPhoto)).length;
+        if (targetCount === 0) {
+            alert('No heavy attendance selfie photos older than 60 days found.');
+            return;
+        }
+        if (!confirm(`Clean up ${targetCount} old selfie photo(s) older than ${cutoffStr}?\n\nDates, In/Out times, GPS addresses, coordinates, and status will stay 100% SAFE.`)) {
+            return;
+        }
+        setAttendance(prev =>
+            prev.map(r => (r.date < cutoffStr ? { ...r, photo: undefined, checkOutPhoto: undefined } : r))
+        );
+        logUserAction(realUser || user, `Year-End Cleanup: Removed ${targetCount} attendance photos older than ${cutoffStr}.`);
+        alert(`Cleaned ${targetCount} old photo(s)! App speed & storage improved.`);
     };
 
     const handleApplyLeave = (e: React.FormEvent) => {
@@ -1296,6 +1367,15 @@ const AttendanceManagement: React.FC<AttendanceManagementProps> = ({ users = [],
                                         Add New Department
                                     </button>
                                 )}
+                                <button
+                                    type="button"
+                                    onClick={handleCleanupOldPhotos}
+                                    title="Remove heavy selfie photos older than 60 days (keeps dates, times, GPS & status)"
+                                    className="px-3.5 py-2 text-xs font-bold rounded-xl bg-amber-50 hover:bg-amber-100 text-amber-700 dark:bg-amber-900/30 dark:text-amber-300 border border-amber-200 dark:border-amber-800 flex items-center gap-1.5 transition"
+                                >
+                                    <i className="fas fa-broom"></i>
+                                    Optimize Storage
+                                </button>
                             </div>
                         )}
                     </div>
