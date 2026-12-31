@@ -18690,5 +18690,165 @@
     "allocationDate": "2026-02-18",
     "expectedReturnDate": "",
     "userAcknowledged": false
+  },
+  {
+    "id": "AST-TMP-001",
+    "name": "Delivery Tempo",
+    "category": "Vehicle / Tempo",
+    "quantity": 11,
+    "unit": "units",
+    "minStock": 0,
+    "vendorId": "",
+    "location": "Cadbury / HINDUSTAN UNILEVER LIMITED",
+    "lastUpdated": "2026-12-31T12:36:06.457Z",
+    "brand": "Tempo",
+    "serialNumber": "",
+    "assetStatus": "In Use",
+    "warrantyEnd": "",
+    "amcStatus": false,
+    "purchaseDate": "2026-12-31",
+    "purchaseCost": 0,
+    "assignedToDept": "Operations",
+    "assignedToLocation": "Cadbury / HINDUSTAN UNILEVER LIMITED",
+    "allocationDate": "2026-12-31",
+    "movementHistory": [
+      {
+        "id": "MOV-TMP-001",
+        "toUserId": "ADMIN",
+        "toDept": "Operations",
+        "toLocation": "Cadbury / HINDUSTAN UNILEVER LIMITED",
+        "transferDate": "2026-12-31",
+        "reason": "Initial Entry - 11 Delivery Tempos",
+        "approvedBy": "Amarjeet yadav"
+      }
+    ]
+  },
+  {
+    "id": "AST-CRT-CAD-MINI",
+    "name": "Mini Crate (Cadbury)",
+    "category": "Crate / Tray",
+    "quantity": 100,
+    "unit": "pcs",
+    "minStock": 0,
+    "vendorId": "",
+    "location": "Cadbury",
+    "lastUpdated": "2026-12-31T12:36:06.457Z",
+    "brand": "Cadbury",
+    "serialNumber": "",
+    "assetStatus": "In Use",
+    "warrantyEnd": "",
+    "amcStatus": false,
+    "purchaseDate": "2026-12-31",
+    "purchaseCost": 0,
+    "assignedToDept": "Cadbury",
+    "assignedToLocation": "Cadbury",
+    "allocationDate": "2026-12-31",
+    "movementHistory": [
+      {
+        "id": "MOV-CRT-CAD-MINI",
+        "toUserId": "ADMIN",
+        "toDept": "Cadbury",
+        "toLocation": "Cadbury",
+        "transferDate": "2026-12-31",
+        "reason": "Initial Entry - Cadbury Mini Crate (100)",
+        "approvedBy": "Amarjeet yadav"
+      }
+    ]
+  },
+  {
+    "id": "AST-CRT-CAD-BIG",
+    "name": "Big Crate (Cadbury)",
+    "category": "Crate / Tray",
+    "quantity": 108,
+    "unit": "pcs",
+    "minStock": 0,
+    "vendorId": "",
+    "location": "Cadbury",
+    "lastUpdated": "2026-12-31T12:36:06.457Z",
+    "brand": "Cadbury",
+    "serialNumber": "",
+    "assetStatus": "In Use",
+    "warrantyEnd": "",
+    "amcStatus": false,
+    "purchaseDate": "2026-12-31",
+    "purchaseCost": 0,
+    "assignedToDept": "Cadbury",
+    "assignedToLocation": "Cadbury",
+    "allocationDate": "2026-12-31",
+    "movementHistory": [
+      {
+        "id": "MOV-CRT-CAD-BIG",
+        "toUserId": "ADMIN",
+        "toDept": "Cadbury",
+        "toLocation": "Cadbury",
+        "transferDate": "2026-12-31",
+        "reason": "Initial Entry - Cadbury Big Crate (108)",
+        "approvedBy": "Amarjeet yadav"
+      }
+    ]
+  },
+  {
+    "id": "AST-CRT-HUL-MINI",
+    "name": "Mini Crate (HINDUSTAN UNILEVER LIMITED)",
+    "category": "Crate / Tray",
+    "quantity": 300,
+    "unit": "pcs",
+    "minStock": 0,
+    "vendorId": "",
+    "location": "HINDUSTAN UNILEVER LIMITED",
+    "lastUpdated": "2026-12-31T12:36:06.457Z",
+    "brand": "HINDUSTAN UNILEVER LIMITED",
+    "serialNumber": "",
+    "assetStatus": "In Use",
+    "warrantyEnd": "",
+    "amcStatus": false,
+    "purchaseDate": "2026-12-31",
+    "purchaseCost": 0,
+    "assignedToDept": "HINDUSTAN UNILEVER LIMITED",
+    "assignedToLocation": "HINDUSTAN UNILEVER LIMITED",
+    "allocationDate": "2026-12-31",
+    "movementHistory": [
+      {
+        "id": "MOV-CRT-HUL-MINI",
+        "toUserId": "ADMIN",
+        "toDept": "HINDUSTAN UNILEVER LIMITED",
+        "toLocation": "HINDUSTAN UNILEVER LIMITED",
+        "transferDate": "2026-12-31",
+        "reason": "Initial Entry - HUL Mini Crate (300)",
+        "approvedBy": "Amarjeet yadav"
+      }
+    ]
+  },
+  {
+    "id": "AST-CRT-HUL-BIG",
+    "name": "Big Crate (HINDUSTAN UNILEVER LIMITED)",
+    "category": "Crate / Tray",
+    "quantity": 200,
+    "unit": "pcs",
+    "minStock": 0,
+    "vendorId": "",
+    "location": "HINDUSTAN UNILEVER LIMITED",
+    "lastUpdated": "2026-12-31T12:36:06.457Z",
+    "brand": "HINDUSTAN UNILEVER LIMITED",
+    "serialNumber": "",
+    "assetStatus": "In Use",
+    "warrantyEnd": "",
+    "amcStatus": false,
+    "purchaseDate": "2026-12-31",
+    "purchaseCost": 0,
+    "assignedToDept": "HINDUSTAN UNILEVER LIMITED",
+    "assignedToLocation": "HINDUSTAN UNILEVER LIMITED",
+    "allocationDate": "2026-12-31",
+    "movementHistory": [
+      {
+        "id": "MOV-CRT-HUL-BIG",
+        "toUserId": "ADMIN",
+        "toDept": "HINDUSTAN UNILEVER LIMITED",
+        "toLocation": "HINDUSTAN UNILEVER LIMITED",
+        "transferDate": "2026-12-31",
+        "reason": "Initial Entry - HUL Big Crate (200)",
+        "approvedBy": "Amarjeet yadav"
+      }
+    ]
   }
 ]
