@@ -4,6 +4,7 @@ import {
     combineDateAndTimeISO,
     downloadSampleWorkbook,
     getCellValue,
+    getDetectedHeaders,
     normalizeAttendanceStatus,
     parseExcelDate,
     parseSpreadsheetFile
@@ -124,13 +125,13 @@ const AttendanceImportModal: React.FC<AttendanceImportModalProps> = ({
 
         // Daily Log Format
         rawRows.forEach((row, rIdx) => {
-            const staffName = getCellValue(row, ['Employee Name', 'Employee', 'Staff Name', 'Staff', 'Name', 'User Name']);
-            const empId = getCellValue(row, ['Employee ID', 'Emp ID', 'User ID', 'ID']);
-            const email = getCellValue(row, ['Email', 'Staff Email']);
+            const staffName = getCellValue(row, ['Employee Name', 'Emp Name', 'Employee', 'Staff Name', 'Staff', 'Full Name', 'Name', 'User Name']);
+            const empId = getCellValue(row, ['Employee ID', 'Emp ID', 'User ID', 'Staff ID', 'ID']);
+            const email = getCellValue(row, ['Email', 'Staff Email', 'Email Address']);
             if (!staffName && !empId && !email) return;
 
             const rawDate = Object.entries(row).find(([k]) =>
-                ['date', 'attendancedate', 'punchdate', 'day'].includes(k.toLowerCase().replace(/[^a-z0-9]/g, ''))
+                ['date', 'attendancedate', 'punchdate', 'day', 'entrydate'].includes(k.toLowerCase().replace(/[^a-z0-9]/g, ''))
             )?.[1];
             const dateStr = parseExcelDate(rawDate);
             if (!dateStr) return;
@@ -200,8 +201,17 @@ const AttendanceImportModal: React.FC<AttendanceImportModalProps> = ({
                 alert('Uploaded sheet is empty.');
                 return;
             }
-            const firstKeys = Object.keys(parsed[0] || {});
+            const firstKeys = getDetectedHeaders(parsed);
             const hasMatrixDays = firstKeys.filter(k => /^\d{1,2}$/.test(k.trim())).length >= 5;
+            if (!hasMatrixDays) {
+                const hasNameCol = firstKeys.some(k => /employee|emp|staff|name|email|id/i.test(k));
+                const hasDateCol = firstKeys.some(k => /date|day/i.test(k));
+                if (!hasNameCol || !hasDateCol) {
+                    alert(
+                        `Excel columns match nahi hue!\n\nDetected columns: ${firstKeys.join(', ') || 'None'}\n\nDaily format ke liye: Employee Name, Date, Status, In Time, Out Time\nYa Monthly Matrix format ke liye: Employee Name + day columns (1, 2, 3...)`
+                    );
+                }
+            }
             setDetectedFormat(hasMatrixDays ? 'matrix' : 'daily');
             setFileName(file.name);
             setRawRows(parsed);

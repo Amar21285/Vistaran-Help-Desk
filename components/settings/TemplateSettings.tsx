@@ -1,7 +1,7 @@
 import React, { useState, useRef } from 'react';
 import { TicketTemplate, Symptom, Priority } from '../../types';
 import TemplateModal from '../modals/TemplateModal';
-import { downloadSampleWorkbook, getCellValue, parseSpreadsheetFile } from '../../utils/excelImport';
+import { downloadSampleWorkbook, getCellValue, getDetectedHeaders, parseSpreadsheetFile } from '../../utils/excelImport';
 
 interface TemplateSettingsProps {
     templates: TicketTemplate[];
@@ -72,7 +72,7 @@ const TemplateSettings: React.FC<TemplateSettingsProps> = ({ templates, setTempl
             let skipped = 0;
 
             rows.forEach((row, idx) => {
-                const title = getCellValue(row, ['Title', 'Template Title', 'Name', 'Subject']);
+                const title = getCellValue(row, ['Title', 'Template Title', 'Template Name', 'Template', 'Name', 'Subject']);
                 if (!title) return;
 
                 const rawDept = getCellValue(row, ['Department', 'Dept', 'Department Name']);
@@ -107,6 +107,12 @@ const TemplateSettings: React.FC<TemplateSettingsProps> = ({ templates, setTempl
 
             if (newTemplates.length > 0) {
                 setTemplates(prev => [...prev, ...newTemplates]);
+            }
+
+            if (newTemplates.length === 0 && skipped === 0) {
+                const cols = getDetectedHeaders(rows).join(', ');
+                alert(`Koi matching template nahi mila.\n\nDetected columns: ${cols || 'None'}\n\nPlease use column names like: Title, Description, Department, Priority, Issue.`);
+                return;
             }
 
             setImportMessage(`Import complete: ${newTemplates.length} template(s) added${skipped > 0 ? ` (${skipped} duplicates skipped)` : ''}.`);

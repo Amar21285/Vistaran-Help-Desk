@@ -1,7 +1,7 @@
 
 import React, { useState, useRef } from 'react';
 import { Symptom, User, Ticket } from '../../types';
-import { downloadSampleWorkbook, getCellValue, parseSpreadsheetFile } from '../../utils/excelImport';
+import { downloadSampleWorkbook, getCellValue, getDetectedHeaders, parseSpreadsheetFile } from '../../utils/excelImport';
 
 interface DepartmentSettingsProps {
     departments: string[];
@@ -53,8 +53,8 @@ const DepartmentSettings: React.FC<DepartmentSettingsProps> = ({ departments, se
             let skipped = 0;
 
             rows.forEach((row, idx) => {
-                const rawDept = getCellValue(row, ['Department', 'Dept', 'Department Name', 'Category']) || selectedDepartment || '';
-                const rawIssue = getCellValue(row, ['Issue', 'Issues', 'Symptom', 'Symptoms', 'Issue Name', 'Issue Type', 'Problem']);
+                const rawDept = getCellValue(row, ['Department', 'Dept', 'Department Name', 'Distributor', 'Branch']) || selectedDepartment || '';
+                const rawIssue = getCellValue(row, ['Issue', 'Issues', 'Symptom', 'Symptoms', 'Issue Name', 'Issue Type', 'IT Category', 'Category', 'Problem', 'Sub Category']);
                 const deptTrimmed = rawDept.trim();
                 if (!deptTrimmed) return;
 
@@ -88,6 +88,12 @@ const DepartmentSettings: React.FC<DepartmentSettingsProps> = ({ departments, se
             }
             if (newSymptoms.length > 0) {
                 setSymptoms(prev => [...prev, ...newSymptoms]);
+            }
+
+            if (newDepts.length === 0 && newSymptoms.length === 0 && skipped === 0) {
+                const cols = getDetectedHeaders(rows).join(', ');
+                alert(`Koi matching data nahi mila.\n\nDetected columns: ${cols || 'None'}\n\nPlease use column names like: Department, Issue (ya Sample Excel download karein).`);
+                return;
             }
 
             setImportMessage(`Import complete: ${newDepts.length} new department(s) and ${newSymptoms.length} new issue(s) added${skipped > 0 ? ` (${skipped} duplicates skipped)` : ''}.`);

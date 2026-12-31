@@ -1,16 +1,94 @@
 import * as XLSX from 'xlsx';
 import { AttendanceStatus } from '../types';
 
+const HEADER_KEYWORDS = [
+    'employee', 'emp', 'staff', 'name', 'department', 'dept', 'issue', 'symptom',
+    'category', 'title', 'template', 'description', 'date', 'status', 'intime',
+    'outtime', 'checkin', 'checkout', 'priority', 'email', 'id'
+];
+
+const readFileAsUint8Array = (file: File): Promise<Uint8Array> => {
+    if (typeof file.arrayBuffer === 'function') {
+        return file.arrayBuffer().then(buf => new Uint8Array(buf));
+    }
+    return new Promise((resolve, reject) => {
+        const reader = new FileReader();
+        reader.onload = () => resolve(new Uint8Array(reader.result as ArrayBuffer));
+        reader.onerror = () => reject(reader.error);
+        reader.readAsArrayBuffer(file);
+    });
+};
+
 /**
  * Parses an uploaded .xlsx, .xls, or .csv file into an array of row objects.
+ * Automatically detects the real header row (skipping banner/title/blank rows).
  */
 export const parseSpreadsheetFile = async (file: File): Promise<Record<string, any>[]> => {
-    const buffer = await file.arrayBuffer();
-    const workbook = XLSX.read(buffer, { type: 'array', cellDates: true });
-    const firstSheetName = workbook.SheetNames[0];
-    if (!firstSheetName) return [];
-    const sheet = workbook.Sheets[firstSheetName];
-    return XLSX.utils.sheet_to_json<Record<string, any>>(sheet, { defval: '' });
+    const data = await readFileAsUint8Array(file);
+    const workbook = XLSX.read(data, { type: 'array', cellDates: true, raw: false });
+    // Pick first non-empty sheet
+    let sheet: XLSX.WorkSheet | null = null;
+    for (const sheetName of workbook.SheetNames) {
+        const candidate = workbook.Sheets[sheetName];
+        if (candidate && candidate['!ref']) {
+            sheet = candidate;
+            break;
+        }
+    }
+    if (!sheet) return [];
+
+    const matrix = XLSX.utils.sheet_to_json<any[]>(sheet, { header: 1, defval: '', blankrows: false });
+    if (!matrix || matrix.length === 0) return [];
+
+    // Find best header row within the first 15 rows
+    let headerIdx = 0;
+    let bestScore = -1;
+    const scanLimit = Math.min(matrix.length, 15);
+    for (let i = 0; i < scanLimit; i++) {
+        const row = matrix[i] || [];
+        const nonEmpty = row.map(c => String(c ?? '').trim()).filter(Boolean);
+        if (nonEmpty.length === 0) continue;
+
+        let score = 0;
+        for (const cell of nonEmpty) {
+            const norm = normalizeKey(cell);
+            if (HEADER_KEYWORDS.some(kw => norm === kw || norm.includes(kw))) {
+                score += 10;
+            }
+            if (/^\d{1,2}$/.test(cell)) score += 1; // matrix day columns
+        }
+        // Slight preference for rows with more columns if tied
+        score += nonEmpty.length * 0.1;
+
+        if (score > bestScore) {
+            bestScore = score;
+            headerIdx = i;
+        }
+    }
+
+    const rawHeaders = (matrix[headerIdx] || []).map((h, idx) => {
+        const cleaned = String(h ?? '').replace(/^\uFEFF/, '').trim();
+        return cleaned || `Column_${idx + 1}`;
+    });
+
+    const records: Record<string, any>[] = [];
+    for (let r = headerIdx + 1; r < matrix.length; r++) {
+        const row = matrix[r] || [];
+        const hasAnyValue = row.some(cell => String(cell ?? '').trim() !== '');
+        if (!hasAnyValue) continue;
+        const obj: Record<string, any> = {};
+        rawHeaders.forEach((header, cIdx) => {
+            obj[header] = row[cIdx] ?? '';
+        });
+        records.push(obj);
+    }
+
+    return records;
+};
+
+export const getDetectedHeaders = (rows: Record<string, any>[]): string[] => {
+    if (!rows || rows.length === 0) return [];
+    return Object.keys(rows[0]).filter(Boolean);
 };
 
 /**
