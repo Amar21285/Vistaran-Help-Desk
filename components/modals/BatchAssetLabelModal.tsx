@@ -13,6 +13,7 @@ interface BatchAssetLabelModalProps {
 const PAGE_SIZES = {
     a3: { name: 'A3 (297x420)', width: 297, height: 420 },
     a4: { name: 'A4 (210x297)', width: 210, height: 297 },
+    a5: { name: 'A5 (148x210)', width: 148, height: 210 },
     letter: { name: 'Letter (216x279)', width: 215.9, height: 279.4 },
 };
 
@@ -34,6 +35,10 @@ const BatchAssetLabelModal: React.FC<BatchAssetLabelModalProps> = ({ items, onCl
     const [fontScale, setFontScale] = useState(1.0);
     const [selectedTemplate, setSelectedTemplate] = useState<LabelTemplate>('official');
 
+    // Quantity expansion state (e.g. 108 Big Crates -> 108 sequential barcode labels)
+    const [expandByQty, setExpandByQty] = useState(false);
+    const [sequentialIds, setSequentialIds] = useState(true);
+
     // Grid Layout State - Default to 2x4 as per PDF
     const [pageSize, setPageSize] = useState('a4');
     const [gridCols, setGridCols] = useState(2);
@@ -42,7 +47,23 @@ const BatchAssetLabelModal: React.FC<BatchAssetLabelModalProps> = ({ items, onCl
     const [gridGapY, setGridGapY] = useState(2);
     const [pagePadding, setPagePadding] = useState(5);
 
-    const activeItems = useMemo(() => items.filter(i => selectedIds.includes(i.id)), [items, selectedIds]);
+    const activeItems = useMemo(() => {
+        const base = items.filter(i => selectedIds.includes(i.id));
+        if (!expandByQty) return base;
+        const expanded: InventoryItem[] = [];
+        base.forEach(item => {
+            const qty = Math.max(1, Math.min(500, Math.round(Number(item.quantity) || 1)));
+            const padLen = qty >= 100 ? 3 : 2;
+            for (let n = 1; n <= qty; n++) {
+                expanded.push(
+                    sequentialIds && qty > 1
+                        ? { ...item, id: `${item.id}-${String(n).padStart(padLen, '0')}` }
+                        : { ...item }
+                );
+            }
+        });
+        return expanded;
+    }, [items, selectedIds, expandByQty, sequentialIds]);
 
     const handleToggleAsset = (id: string) => {
         setSelectedIds(prev => prev.includes(id) ? prev.filter(i => i !== id) : [...prev, id]);
@@ -146,7 +167,7 @@ const BatchAssetLabelModal: React.FC<BatchAssetLabelModalProps> = ({ items, onCl
                 if (i > 0 && itemOnPage === 0) pdf.addPage();
 
                 const canvas = await html2canvas(element, {
-                    scale: 5, 
+                    scale: labelElements.length > 20 ? 2.5 : 4, 
                     useCORS: true,
                     logging: false,
                     backgroundColor: '#ffffff'
@@ -179,7 +200,9 @@ const BatchAssetLabelModal: React.FC<BatchAssetLabelModalProps> = ({ items, onCl
                     </div>
                     <div>
                         <h2 className="text-xl font-black text-white uppercase tracking-tighter">Batch Tag Console</h2>
-                        <p className="text-[10px] font-black text-slate-500 uppercase tracking-[0.2em] mt-1">{activeItems.length} of {items.length} units active</p>
+                        <p className="text-[10px] font-black text-slate-500 uppercase tracking-[0.2em] mt-1">
+                            {activeItems.length} label(s) from {selectedIds.length} selected asset(s)
+                        </p>
                     </div>
                 </div>
 
@@ -188,7 +211,31 @@ const BatchAssetLabelModal: React.FC<BatchAssetLabelModalProps> = ({ items, onCl
                     <div className="flex items-center gap-2 bg-white/5 p-2 rounded-2xl border border-white/10">
                         <div className="flex flex-col px-3">
                             <span className="text-[7px] font-black text-slate-500 uppercase">Page Size</span>
-                            <select value={pageSize} onChange={e => setPageSize(e.target.value)} className="bg-transparent text-white text-[10px] font-black outline-none cursor-pointer">
+                            <select
+                                value={pageSize}
+                                onChange={e => {
+                                    const next = e.target.value;
+                                    setPageSize(next);
+                                    if (next === 'a5') {
+                                        setLabelWidth(68);
+                                        setLabelHeight(48);
+                                        setGridCols(2);
+                                        setGridRows(4);
+                                        setGridGapX(3);
+                                        setGridGapY(3);
+                                        setPagePadding(4);
+                                    } else if (next === 'a4') {
+                                        setLabelWidth(95);
+                                        setLabelHeight(65);
+                                        setGridCols(2);
+                                        setGridRows(4);
+                                        setGridGapX(2);
+                                        setGridGapY(2);
+                                        setPagePadding(5);
+                                    }
+                                }}
+                                className="bg-transparent text-white text-[10px] font-black outline-none cursor-pointer"
+                            >
                                 {Object.entries(PAGE_SIZES).map(([k, v]) => <option key={k} value={k} className="text-slate-900">{v.name}</option>)}
                             </select>
                         </div>
@@ -215,7 +262,10 @@ const BatchAssetLabelModal: React.FC<BatchAssetLabelModalProps> = ({ items, onCl
                                 }} 
                                 className="bg-transparent text-white text-[10px] font-black outline-none cursor-pointer"
                             >
-                                <option value="95x65" className="text-slate-900">95x65mm (Default)</option>
+                                <option value="95x65" className="text-slate-900">95x65mm (Default A4)</option>
+                                <option value="68x48" className="text-slate-900">68x48mm (A5 Grid 2x4)</option>
+                                <option value="68x95" className="text-slate-900">68x95mm (A5 Big 2x2)</option>
+                                <option value="63x44" className="text-slate-900">63x44mm (A4 Compact 3x6)</option>
                                 <option value="50x75" className="text-slate-900">50x75mm (Portrait)</option>
                                 <option value="100x50" className="text-slate-900">100x50mm (Standard)</option>
                                 <option value="50x50" className="text-slate-900">50x50mm (Square)</option>
@@ -244,6 +294,32 @@ const BatchAssetLabelModal: React.FC<BatchAssetLabelModalProps> = ({ items, onCl
                                 {isDarkMode ? 'Dark' : 'Light'}
                             </button>
                         </div>
+                        <div className="w-px h-6 bg-white/10 mx-1"></div>
+                        <div className="flex flex-col px-3">
+                            <span className="text-[7px] font-black text-slate-500 uppercase">By Qty</span>
+                            <button
+                                type="button"
+                                onClick={() => setExpandByQty(prev => !prev)}
+                                className={`text-[10px] font-black uppercase transition-all ${expandByQty ? 'text-amber-400' : 'text-slate-400'}`}
+                            >
+                                {expandByQty ? 'ON' : 'OFF'}
+                            </button>
+                        </div>
+                        {expandByQty && (
+                            <>
+                                <div className="w-px h-6 bg-white/10 mx-1"></div>
+                                <div className="flex flex-col px-3">
+                                    <span className="text-[7px] font-black text-slate-500 uppercase">IDs</span>
+                                    <button
+                                        type="button"
+                                        onClick={() => setSequentialIds(prev => !prev)}
+                                        className={`text-[10px] font-black uppercase transition-all ${sequentialIds ? 'text-cyan-400' : 'text-slate-400'}`}
+                                    >
+                                        {sequentialIds ? '001..' : 'Same'}
+                                    </button>
+                                </div>
+                            </>
+                        )}
                         <div className="w-px h-6 bg-white/10 mx-1"></div>
                         <div className="flex flex-col px-3">
                             <span className="text-[7px] font-black text-slate-500 uppercase">Contrast</span>
@@ -303,7 +379,9 @@ const BatchAssetLabelModal: React.FC<BatchAssetLabelModalProps> = ({ items, onCl
                                 </div>
                                 <div className="min-w-0">
                                     <p className="text-[12px] font-black text-slate-900 dark:text-white uppercase truncate">{i.name}</p>
-                                    <p className="text-[10px] font-bold text-slate-700 dark:text-slate-400 uppercase font-mono tracking-tighter mt-1">{i.id}</p>
+                                    <p className="text-[10px] font-bold text-slate-700 dark:text-slate-400 uppercase font-mono tracking-tighter mt-1">
+                                        {i.id} <span className="text-amber-500 font-black">• Qty {i.quantity || 1}</span>
+                                    </p>
                                 </div>
                             </div>
                         ))}
