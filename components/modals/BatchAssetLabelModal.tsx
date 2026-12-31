@@ -55,9 +55,15 @@ const BatchAssetLabelModal: React.FC<BatchAssetLabelModalProps> = ({ items, onCl
             const qty = Math.max(1, Math.min(500, Math.round(Number(item.quantity) || 1)));
             const padLen = qty >= 100 ? 3 : 2;
             for (let n = 1; n <= qty; n++) {
+                const sn = String(n).padStart(padLen, '0');
                 expanded.push(
                     sequentialIds && qty > 1
-                        ? { ...item, id: `${item.id}-${String(n).padStart(padLen, '0')}` }
+                        ? {
+                              ...item,
+                              id: `${item.id}-${sn}`,
+                              name: `${item.name} (S/N ${sn}/${qty})`,
+                              serialNumber: `S/N ${sn}/${qty}`,
+                          }
                         : { ...item }
                 );
             }
