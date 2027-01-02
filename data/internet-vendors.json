@@ -3,210 +3,246 @@
     "id": "IV-1",
     "name": "Hoesty Telecom India Pvt Ltd (HULVHC Bhandup)",
     "planName": "Broadband",
-    "amount": 2360,
     "billingCycle": "Monthly",
-    "startDate": "2024-01-01",
+    "amount": 2360,
+    "customerID": "00152560003853",
+    "startDate": "2026-09-24",
     "expiryDate": "2027-09-24",
-    "customerID": "00152560003853"
+    "createdAt": "2027-01-02T06:13:00.000Z",
+    "lastUpdated": "2027-01-02T06:19:00.000Z"
   },
   {
     "id": "IV-2",
     "name": "Hoesty Telecom India Pvt Ltd (HULVHC Bhandup)",
     "planName": "Broadband",
+    "billingCycle": "Yearly",
     "amount": 7066,
-    "billingCycle": "Monthly",
-    "startDate": "2024-01-01",
+    "customerID": "00152560003853",
+    "startDate": "2026-08-24",
     "expiryDate": "2027-08-24",
-    "customerID": "00152560003853"
+    "createdAt": "2027-01-02T06:14:00.000Z",
+    "lastUpdated": "2027-01-02T06:19:00.000Z"
   },
   {
     "id": "IV-3",
     "name": "Satellite Netcom Pvt. Ltd (Hiranandani)",
     "planName": "Broadband",
+    "billingCycle": "Yearly",
     "amount": 2000,
-    "billingCycle": "Monthly",
-    "startDate": "2024-01-01",
+    "customerID": "50200072382611",
+    "startDate": "2026-09-21",
     "expiryDate": "2027-09-21",
-    "customerID": "50200072382611"
+    "createdAt": "2027-01-02T06:15:00.000Z",
+    "lastUpdated": "2027-01-02T06:19:00.000Z"
   },
   {
     "id": "IV-4",
     "name": "Blue Sky Net Service (DC04)",
     "planName": "100Mbps Static IP",
+    "billingCycle": "Yearly",
     "amount": 9580,
-    "billingCycle": "Monthly",
-    "startDate": "2024-01-01",
+    "customerID": "47320200000124",
+    "startDate": "2026-08-12",
     "expiryDate": "2027-08-12",
-    "customerID": "47320200000124"
+    "createdAt": "2027-01-02T06:15:00.000Z",
+    "lastUpdated": "2027-01-02T06:19:00.000Z"
   },
   {
     "id": "IV-5",
     "name": "Antariksh Softtech Pvt. Ltd. (Romell - 010)",
     "planName": "Static IP",
+    "billingCycle": "Yearly",
     "amount": 35000,
-    "billingCycle": "Monthly",
-    "startDate": "2024-01-01",
+    "customerID": "912100000000",
+    "startDate": "2026-07-25",
     "expiryDate": "2027-07-25",
-    "customerID": "912100000000"
+    "createdAt": "2027-01-02T06:16:00.000Z",
+    "lastUpdated": "2027-01-02T06:18:00.000Z"
   },
   {
     "id": "IV-6",
     "name": "Blue Sky Net Service (HO)",
     "planName": "100Mbps Static IP",
+    "billingCycle": "Yearly",
     "amount": 10500,
-    "billingCycle": "Monthly",
-    "startDate": "2024-01-01",
+    "customerID": "",
+    "startDate": "2026-06-06",
     "expiryDate": "2027-06-06",
-    "customerID": "N/A"
+    "createdAt": "2027-01-02T06:16:00.000Z",
+    "lastUpdated": "2027-01-02T06:18:00.000Z"
   },
   {
     "id": "IV-7",
     "name": "Antariksh Softtech Pvt. Ltd. (Hanuman chowk 016)",
     "planName": "Static IP",
+    "billingCycle": "Yearly",
     "amount": 3500,
-    "billingCycle": "Monthly",
-    "startDate": "2024-01-01",
+    "customerID": "57500000000000",
+    "startDate": "2026-05-27",
     "expiryDate": "2027-05-27",
-    "customerID": "57500000000000"
+    "createdAt": "2027-01-02T06:17:00.000Z",
+    "lastUpdated": "2027-01-02T06:17:00.000Z"
   },
   {
     "id": "IV-8",
     "name": "Blue Sky Net Service (DC03)",
     "planName": "100Mbps Static IP",
+    "billingCycle": "Yearly",
     "amount": 9580,
-    "billingCycle": "Monthly",
-    "startDate": "2024-01-01",
+    "customerID": "47320200000000",
+    "startDate": "2026-07-22",
     "expiryDate": "2027-07-22",
-    "customerID": "47320200000000"
+    "createdAt": "2027-01-02T06:17:00.000Z",
+    "lastUpdated": "2027-01-02T06:18:00.000Z"
   },
   {
     "id": "IV-9",
     "name": "Juweriyah Networks Pvt Ltd (Civil - 020)",
     "planName": "100Mbps Static IP",
+    "billingCycle": "Yearly",
     "amount": 7777,
-    "billingCycle": "Monthly",
-    "startDate": "2024-01-01",
+    "customerID": "120000000000",
+    "startDate": "2026-07-23",
     "expiryDate": "2027-07-23",
-    "customerID": "120000000000"
+    "createdAt": "2027-01-02T06:18:00.000Z",
+    "lastUpdated": "2027-01-02T06:18:00.000Z"
   },
   {
     "id": "IV-10",
     "name": "Genstar Net Work Solution Pvt Ltd( Kailash 017+DC )",
     "planName": "100Mbps Static IP",
-    "amount": 9450,
     "billingCycle": "Monthly",
+    "amount": 9450,
+    "customerID": "10169465664",
     "startDate": "2024-01-01",
-    "expiryDate": "2027-11-23",
-    "customerID": "10169465664"
+    "expiryDate": "2027-11-23"
   },
   {
     "id": "IV-11",
     "name": "airtel xstream fiber ( Godrej - 013)",
     "planName": "100Mbps Static IP",
+    "billingCycle": "Yearly",
     "amount": 1296,
-    "billingCycle": "Monthly",
-    "startDate": "2024-01-01",
-    "expiryDate": "2027-01-16",
-    "customerID": "02212976291_dsl"
+    "customerID": "02212976291_dsl",
+    "startDate": "2027-01-16",
+    "expiryDate": "2028-01-16",
+    "createdAt": "2027-01-02T06:04:00.000Z",
+    "lastUpdated": "2027-01-02T06:04:00.000Z"
   },
   {
     "id": "IV-12",
     "name": "Success Broadband Service (Sakinaka -012)",
     "planName": "100Mbps Static IP",
+    "billingCycle": "Half-Yearly",
     "amount": 5900,
-    "billingCycle": "Monthly",
-    "startDate": "2024-01-01",
-    "expiryDate": "2026-12-15",
-    "customerID": "4130000000000"
+    "customerID": "4130000000000",
+    "startDate": "2026-12-15",
+    "expiryDate": "2027-06-15",
+    "createdAt": "2027-01-02T06:04:00.000Z",
+    "lastUpdated": "2027-01-02T06:04:00.000Z"
   },
   {
     "id": "IV-13",
     "name": "Vijay Network Services India Pvt Ltd ( Hindustan - 008)",
     "planName": "50Mbps Static IP",
+    "billingCycle": "Yearly",
     "amount": 11210,
-    "billingCycle": "Monthly",
-    "startDate": "2024-01-01",
+    "customerID": "",
+    "startDate": "2026-06-14",
     "expiryDate": "2027-06-14",
-    "customerID": "N/A"
+    "createdAt": "2027-01-02T06:20:00.000Z",
+    "lastUpdated": "2027-01-02T06:20:00.000Z"
   },
   {
     "id": "IV-14",
     "name": "Antariksh Softtech Pvt. Ltd. (Romell - 010)",
     "planName": "50Mbps Static IP",
+    "billingCycle": "Yearly",
     "amount": 5115,
-    "billingCycle": "Monthly",
-    "startDate": "2024-01-01",
+    "customerID": "57500001921373",
+    "startDate": "2026-03-15",
     "expiryDate": "2027-03-15",
-    "customerID": "57500001921373"
+    "createdAt": "2027-01-02T06:20:00.000Z",
+    "lastUpdated": "2027-01-02T06:20:00.000Z"
   },
   {
     "id": "IV-15",
     "name": "Antariksh Softtech Pvt. Ltd. (Veena - 006)",
     "planName": "50Mbps Static IP",
+    "billingCycle": "Yearly",
     "amount": 5115,
-    "billingCycle": "Monthly",
-    "startDate": "2024-01-01",
+    "customerID": "575000000539422",
+    "startDate": "2024-09-03",
     "expiryDate": "2027-09-03",
-    "customerID": "575000000539422"
+    "createdAt": "2027-01-02T06:21:00.000Z",
+    "lastUpdated": "2027-01-02T06:21:00.000Z"
   },
   {
     "id": "IV-16",
     "name": "Antariksh Softtech Pvt. Ltd. (Hanuman chowk 016)",
     "planName": "50Mbps Static IP",
+    "billingCycle": "Yearly",
     "amount": 5115,
-    "billingCycle": "Monthly",
-    "startDate": "2024-01-01",
+    "customerID": "57500000000000",
+    "startDate": "2026-11-17",
     "expiryDate": "2027-11-17",
-    "customerID": "57500000000000"
+    "createdAt": "2027-01-02T06:21:00.000Z",
+    "lastUpdated": "2027-01-02T06:21:00.000Z"
   },
   {
     "id": "IV-17",
     "name": "Rajesh Digital & Datacom Pvt. Ltd. (004lake home)",
     "planName": "50Mbps Static IP",
+    "billingCycle": "Yearly",
     "amount": 7080,
-    "billingCycle": "Monthly",
-    "startDate": "2024-01-01",
+    "customerID": "912000000000",
+    "startDate": "2026-07-23",
     "expiryDate": "2027-07-23",
-    "customerID": "912000000000"
+    "createdAt": "2027-01-02T06:22:00.000Z",
+    "lastUpdated": "2027-01-02T06:22:00.000Z"
   },
   {
     "id": "IV-18",
     "name": "Satellite Netcom Pvt. Ltd. (003HIRANANDANI)",
     "planName": "50Mbps Static IP",
-    "amount": 5120,
     "billingCycle": "Monthly",
+    "amount": 5120,
+    "customerID": "50200100000000",
     "startDate": "2024-01-01",
-    "expiryDate": "2027-07-27",
-    "customerID": "50200100000000"
+    "expiryDate": "2027-07-27"
   },
   {
     "id": "IV-19",
     "name": "Juweriyah Networks Pvt Ltd (Vikhroli-002)",
     "planName": "50Mbps Static IP",
-    "amount": 9809,
     "billingCycle": "Monthly",
+    "amount": 9809,
+    "customerID": "39675082091",
     "startDate": "2024-01-01",
-    "expiryDate": "2027-06-01",
-    "customerID": "39675082091"
+    "expiryDate": "2027-06-01"
   },
   {
     "id": "IV-20",
     "name": "Microscan Internet PVT.LTD (Bhandup -001(W))",
     "planName": "50Mbps Static IP",
-    "amount": 4241,
     "billingCycle": "Monthly",
-    "startDate": "2024-01-01",
-    "expiryDate": "2027-01-03",
-    "customerID": "9240000000000000"
+    "amount": 4241,
+    "customerID": "9240000000000000",
+    "startDate": "2026-12-30",
+    "expiryDate": "2027-06-30",
+    "createdAt": "2027-01-02T06:05:00.000Z",
+    "lastUpdated": "2027-01-02T06:05:00.000Z"
   },
   {
     "id": "IV-21",
     "name": "Hathway Cable and Datacom Ltd (Tambe Nagar 009)",
     "planName": "100Mbps Static IP",
+    "billingCycle": "Half-Yearly",
     "amount": 9425,
-    "billingCycle": "Monthly",
+    "customerID": "1348072583",
     "startDate": "2024-01-01",
     "expiryDate": "2027-06-20",
-    "customerID": "1348072583"
+    "createdAt": "2027-01-02T06:05:00.000Z",
+    "lastUpdated": "2027-01-02T06:05:00.000Z"
   }
 ]

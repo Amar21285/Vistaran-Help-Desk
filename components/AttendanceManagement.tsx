@@ -1688,7 +1688,7 @@ const AttendanceManagement: React.FC<AttendanceManagementProps> = ({ users = [],
                             <div className="flex flex-col gap-1">
                                 <label className="text-[9px] font-black uppercase text-slate-400 tracking-widest ml-4 mb-1">Year</label>
                                 <select value={selectedYear} onChange={e => setSelectedYear(parseInt(e.target.value))} className="p-4 border-2 border-slate-100 dark:border-slate-700 rounded-2xl dark:bg-slate-900 font-black outline-none focus:border-primary transition-all text-sm">
-                                    {[2022, 2023, 2024, 2025, 2026].map(y => <option key={y} value={y}>{y}</option>)}
+                                    {Array.from({ length: Math.max(2027, new Date().getFullYear() + 5) - 2022 + 1 }, (_, i) => 2022 + i).map(y => <option key={y} value={y}>{y}</option>)}
                                 </select>
                             </div>
                             <div className="flex gap-3">

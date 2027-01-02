@@ -258,6 +258,43 @@ function performSystemRestoration(masterData, sourceName) {
         }
       }
 
+      // Smart-merge protection: never delete newly added inventory/departments/symptoms/templates during restore
+      if (['inventory', 'symptoms', 'templates', 'amc-reminders', 'maintenance-tasks'].includes(collection) && Array.isArray(data)) {
+        try {
+          if (fs.existsSync(filePath)) {
+            const currentArr = JSON.parse(fs.readFileSync(filePath, 'utf8'));
+            if (Array.isArray(currentArr)) {
+              const incomingIds = new Set(data.map(item => item && item.id).filter(Boolean));
+              const preserved = currentArr.filter(item => item && item.id && !incomingIds.has(item.id));
+              if (preserved.length > 0) {
+                data = [...data, ...preserved];
+                console.log(`[Restore] Preserved ${preserved.length} newer ${collection} record(s) during restoration`);
+              }
+            }
+          }
+        } catch (e) {
+          console.error(`[Restore] Error merging ${collection}:`, e);
+        }
+      }
+
+      if (collection === 'departments' && Array.isArray(data)) {
+        try {
+          if (fs.existsSync(filePath)) {
+            const currentDepts = JSON.parse(fs.readFileSync(filePath, 'utf8'));
+            if (Array.isArray(currentDepts)) {
+              const lowerSet = new Set(data.map(d => String(d).toLowerCase()));
+              const preservedDepts = currentDepts.filter(d => !lowerSet.has(String(d).toLowerCase()));
+              if (preservedDepts.length > 0) {
+                data = [...data, ...preservedDepts];
+                console.log(`[Restore] Preserved ${preservedDepts.length} newer department(s) during restoration`);
+              }
+            }
+          }
+        } catch (e) {
+          console.error('[Restore] Error merging departments:', e);
+        }
+      }
+
       fs.writeFileSync(filePath, JSON.stringify(data, null, 2));
       dataStores.set(collection, data);
       results[collection] = Array.isArray(data) ? data.length : 'Object';
@@ -357,7 +394,44 @@ function loadDataFromFile() {
           data = masterData[masterKey];
           console.log(`Fallback: Loaded ${collection} from master backup (${Array.isArray(data) ? data.length : 'Object'} records)`);
           // Save back to individual file
-          fs.writeFileSync(filePath, JSON.stringify(data, null, 2));
+          // Smart-merge protection: never delete newly added inventory/departments/symptoms/templates during restore
+      if (['inventory', 'symptoms', 'templates', 'amc-reminders', 'maintenance-tasks'].includes(collection) && Array.isArray(data)) {
+        try {
+          if (fs.existsSync(filePath)) {
+            const currentArr = JSON.parse(fs.readFileSync(filePath, 'utf8'));
+            if (Array.isArray(currentArr)) {
+              const incomingIds = new Set(data.map(item => item && item.id).filter(Boolean));
+              const preserved = currentArr.filter(item => item && item.id && !incomingIds.has(item.id));
+              if (preserved.length > 0) {
+                data = [...data, ...preserved];
+                console.log(`[Restore] Preserved ${preserved.length} newer ${collection} record(s) during restoration`);
+              }
+            }
+          }
+        } catch (e) {
+          console.error(`[Restore] Error merging ${collection}:`, e);
+        }
+      }
+
+      if (collection === 'departments' && Array.isArray(data)) {
+        try {
+          if (fs.existsSync(filePath)) {
+            const currentDepts = JSON.parse(fs.readFileSync(filePath, 'utf8'));
+            if (Array.isArray(currentDepts)) {
+              const lowerSet = new Set(data.map(d => String(d).toLowerCase()));
+              const preservedDepts = currentDepts.filter(d => !lowerSet.has(String(d).toLowerCase()));
+              if (preservedDepts.length > 0) {
+                data = [...data, ...preservedDepts];
+                console.log(`[Restore] Preserved ${preservedDepts.length} newer department(s) during restoration`);
+              }
+            }
+          }
+        } catch (e) {
+          console.error('[Restore] Error merging departments:', e);
+        }
+      }
+
+      fs.writeFileSync(filePath, JSON.stringify(data, null, 2));
         }
       }
 
